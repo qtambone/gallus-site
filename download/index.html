@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Télécharger Gallus</title>
   <script>
+    // Compteur des clics (?c=latifa pour la bio d'un créateur) : jamais bloquant,
+    // la redirection part juste après, quoi qu'il arrive.
+    try {
+      var source = new URLSearchParams(window.location.search).get('c') || '';
+      var touch = navigator.maxTouchPoints > 1 ? '1' : '0';
+      var counter = 'https://ncifazqdnwwarttxijim.supabase.co/functions/v1/link-click?c=' +
+        encodeURIComponent(source.slice(0, 64)) + '&t=' + touch;
+      if (!(navigator.sendBeacon && navigator.sendBeacon(counter))) {
+        fetch(counter, { method: 'POST', mode: 'no-cors', keepalive: true });
+      }
+    } catch (e) {}
+
     var ua = navigator.userAgent || navigator.vendor;
     if (/android/i.test(ua)) {
       window.location.replace("https://play.google.com/store/apps/details?id=com.gallusapp.android");
